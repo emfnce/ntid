@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Snapdragon Interactive Studio</title>
+
+
+
+<style>
+
+body { font-family: Arial; margin:0; background:#f4f4f4;}
+
+header { background:#5a4fcf; color:white; padding:20px; text-align:center;}
+
+
+
+.tabs { display:flex; flex-wrap:wrap; background:#ddd;}
+
+.tab { flex:1; padding:12px; text-align:center; cursor:pointer;}
+
+.tab.active { background:white; font-weight:bold;}
+
+
+
+.section { display:none; padding:20px; background:white;}
+
+.section.active { display:block;}
+
+
+
+.card { border:1px solid #ccc; padding:12px; margin:10px 0; background:#fafafa;}
+
+
+
+textarea { width:100%; height:80px; margin-top:5px;}
+
+button { padding:6px 10px; margin-top:10px;}
+
+
+
+.progress { background:#ddd; height:20px; margin:10px 0;}
+
+.progress-bar { background:#5a4fcf; height:100%; width:0%;}
+
+
+
+.clickable { color:blue; cursor:pointer;}
+
+.hidden { display:none;}
+
+
+
+.correct { color:green;}
+
+.incorrect { color:red;}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+
+<h1>Snapdragon Interactive Studio</h1>
+
+<p>Analyze characters, visuals, and themes through interactive activities</p>
+
+</header>
+
+
+
+<div class="progress">
+
+<div class="progress-bar" id="progressBar"></div>
+
+</div>
+
+
+
+<div class="tabs">
+
+<div class="tab active" onclick="showTab(0)">Before</div>
+
+<div class="tab" onclick="showTab(1)">Panels</div>
+
+<div class="tab" onclick="showTab(2)">Characters</div>
+
+<div class="tab" onclick="showTab(3)">Themes</div>
+
+<div class="tab" onclick="showTab(4)">Write</div>
+
+<div class="tab" onclick="showTab(5)">Quiz</div>
+
+</div>
+
+
+
+<!-- BEFORE -->
+
+<div class="section active">
+
+<h2>Before Reading</h2>
+
+
+
+<div class="card">
+
+<p>What do you think this story is about?</p>
+
+<textarea oninput="save(this,'before1')"></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<p>Have you ever judged someone too quickly?</p>
+
+<textarea oninput="save(this,'before2')"></textarea>
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- PANELS -->
+
+<div class="section">
+
+<h2>Panel Analysis</h2>
+
+
+
+<div class="card">
+
+<p><strong>Look at a panel from the book.</strong></p>
+
+<p>Answer these:</p>
+
+<ul>
+
+<li>What do you see?</li>
+
+<li>What do you think is happening?</li>
+
+<li>What feeling do you get?</li>
+
+</ul>
+
+<textarea oninput="save(this,'panel1')"></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<p><strong>Advanced:</strong> What do the images show that the words do NOT?</p>
+
+<textarea oninput="save(this,'panel2')"></textarea>
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- CHARACTERS -->
+
+<div class="section">
+
+<h2>Character Thinking</h2>
+
+
+
+<div class="card">
+
+<p>Snap is:</p>
+
+<textarea oninput="save(this,'char1')"></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<p>Jacks is:</p>
+
+<textarea oninput="save(this,'char2')"></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<p>How does their relationship change?</p>
+
+<textarea oninput="save(this,'char3')"></textarea>
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- THEMES -->
+
+<div class="section">
+
+<h2>Theme Explorer</h2>
+
+
+
+<div class="card">
+
+<p>Theme: Being Different</p>
+
+<button onclick="toggle('theme1')">Show Help</button>
+
+<p id="theme1" class="hidden">Who feels different? Why?</p>
+
+<textarea oninput="save(this,'theme1')"></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<p>Theme: Identity</p>
+
+<button onclick="toggle('theme2')">Show Help</button>
+
+<p id="theme2" class="hidden">How do characters show who they are?</p>
+
+<textarea oninput="save(this,'theme2')"></textarea>
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- WRITING -->
+
+<div class="section">
+
+<h2>Short Writing</h2>
+
+
+
+<div class="card">
+
+<p>Use this:</p>
+
+<p><strong>“At first I thought…, now I think…”</strong></p>
+
+<textarea oninput="save(this,'write1')"></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<p><strong>“This story teaches that…”</strong></p>
+
+<textarea oninput="save(this,'write2')"></textarea>
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- QUIZ -->
+
+<div class="section">
+
+<h2>Quiz</h2>
+
+
+
+<div class="card">
+
+<p>Why are visuals important?</p>
+
+<button onclick="quiz(true)">They add meaning</button>
+
+<button onclick="quiz(false)">Just decoration</button>
+
+</div>
+
+
+
+<div class="card">
+
+<p>What is a theme?</p>
+
+<button onclick="quiz(true)">Main idea</button>
+
+<button onclick="quiz(false)">Small detail</button>
+
+</div>
+
+
+
+<p id="quizFeedback"></p>
+
+
+
+</div>
+
+
+
+<script>
+
+function showTab(i){
+
+let tabs=document.querySelectorAll('.tab');
+
+let sections=document.querySelectorAll('.section');
+
+tabs.forEach(t=>t.classList.remove('active'));
+
+sections.forEach(s=>s.classList.remove('active'));
+
+tabs[i].classList.add('active');
+
+sections[i].classList.add('active');
+
+updateProgress(i);
+
+}
+
+
+
+function toggle(id){
+
+document.getElementById(id).classList.toggle('hidden');
+
+}
+
+
+
+function save(el,key){
+
+localStorage.setItem(key, el.value);
+
+}
+
+
+
+window.onload = function(){
+
+document.querySelectorAll("textarea").forEach((el,i)=>{
+
+let key = el.getAttribute("oninput")?.match(/'(.*?)'/)?.[1];
+
+if(key && localStorage.getItem(key)){
+
+el.value = localStorage.getItem(key);
+
+}
+
+});
+
+}
+
+
+
+function updateProgress(step){
+
+let percent = (step/5)*100;
+
+document.getElementById("progressBar").style.width = percent+"%";
+
+}
+
+
+
+function quiz(correct){
+
+let fb = document.getElementById("quizFeedback");
+
+if(correct){
+
+fb.innerHTML="Correct ✔";
+
+fb.className="correct";
+
+}else{
+
+fb.innerHTML="Try again ✘";
+
+fb.className="incorrect";
+
+}
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>
