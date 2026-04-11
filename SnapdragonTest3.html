@@ -2,81 +2,86 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Snapdragon Interactive Course</title>
+<title>Snapdragon Course</title>
 
 <style>
 :root {
-  --bg: #ffffff;
-  --text: #000000;
-  --card: #f2f2f2;
+  --bg:#fff;
+  --text:#000;
+  --card:#f2f2f2;
+}
+.dark {
+  --bg:#121212;
+  --text:#fff;
+  --card:#1e1e1e;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  margin: 0;
-  font-size: 16px;
-}
-
-.dark {
-  --bg: #121212;
-  --text: #ffffff;
-  --card: #1e1e1e;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial;
+  margin:0;
 }
 
 header {
-  padding: 20px;
-  background: #2c3e50;
-  color: white;
-  text-align: center;
+  background:#2c3e50;
+  color:white;
+  padding:20px;
+  text-align:center;
 }
 
-.container {
-  padding: 20px;
+.container { padding:20px;}
+
+.tabs, .subtabs {
+  display:flex;
+  flex-wrap:wrap;
 }
 
 button {
-  padding: 8px;
-  margin: 5px;
-  cursor: pointer;
+  margin:5px;
+  padding:10px;
+  cursor:pointer;
 }
 
+.tabcontent, .subcontent {
+  display:none;
+}
+
+.active { display:block; }
+
 .card {
-  background: var(--card);
-  padding: 15px;
-  margin: 15px 0;
-  border-radius: 8px;
+  background:var(--card);
+  padding:15px;
+  margin-top:10px;
 }
 
 textarea {
-  width: 100%;
-  min-height: 80px;
-  margin-bottom: 10px;
+  width:100%;
+  min-height:80px;
+  margin-bottom:10px;
 }
-
-input[type="file"] {
-  margin-bottom: 15px;
-}
-
-.controls {
-  margin-bottom: 15px;
-}
-
 </style>
 
 <script>
-function toggleDark() {
-  document.body.classList.toggle("dark");
+function openTab(e, id){
+let tabs=document.querySelectorAll('.tabcontent');
+tabs.forEach(t=>t.style.display='none');
+
+document.getElementById(id).style.display='block';
 }
 
-function increaseText() {
-  document.body.style.fontSize = "20px";
+function openSub(e,id){
+let parent=e.target.closest('.tabcontent');
+parent.querySelectorAll('.subcontent').forEach(c=>c.style.display='none');
+document.getElementById(id).style.display='block';
 }
 
-function normalText() {
-  document.body.style.fontSize = "16px";
+function toggleDark(){
+document.body.classList.toggle('dark');
 }
+
+function largeText(){ document.body.style.fontSize="20px"; }
+function normalText(){ document.body.style.fontSize="16px"; }
 </script>
 
 </head>
@@ -90,132 +95,54 @@ function normalText() {
 
 <div class="container">
 
-<div class="controls">
-<button onclick="toggleDark()">Toggle Dark Mode</button>
-<button onclick="increaseText()">Large Text</button>
+<div>
+<button onclick="toggleDark()">Dark Mode</button>
+<button onclick="largeText()">Large Text</button>
 <button onclick="normalText()">Normal Text</button>
 </div>
 
-<!-- WEEK 4 -->
-<section aria-labelledby="week4">
-<h2 id="week4">Week 4</h2>
-
-<div class="card">
-<h3>Literacy Skills 4</h3>
-
-<p><strong>Source:</strong> :contentReference[oaicite:0]{index=0}</p>
-
-<p>Who is Snapdragon at the beginning of the story?</p>
-<label>Response</label>
-<textarea></textarea>
-<label>Upload Image</label>
-<input type="file" accept="image/*">
-
-<p>Who are the two main people Snapdragon meets?</p>
-<textarea></textarea>
-<input type="file" accept="image/*">
-
-<p>How do Snap’s feelings change?</p>
-<textarea></textarea>
-<input type="file" accept="image/*">
-
-<p>How does the author show emotions without words?</p>
-<textarea></textarea>
-<input type="file" accept="image/*">
-
-<p>Quick Questions</p>
-<textarea></textarea>
-<input type="file" accept="image/*">
-
+<!-- WEEK TABS -->
+<div class="tabs" role="tablist">
+<button onclick="openTab(event,'w4')" role="tab">Week 4</button>
+<button onclick="openTab(event,'w7')" role="tab">Week 7</button>
+<button onclick="openTab(event,'w8')" role="tab">Week 8</button>
+<button onclick="openTab(event,'w9')" role="tab">Week 9</button>
+<button onclick="openTab(event,'w10')" role="tab">Week 10</button>
+<button onclick="openTab(event,'w12')" role="tab">Week 12</button>
 </div>
 
+<!-- WEEK 4 -->
+<div id="w4" class="tabcontent active">
+<h2>Week 4</h2>
+
+<div class="subtabs">
+<button onclick="openSub(event,'w4-lit')">Literacy</button>
+<button onclick="openSub(event,'w4-vocab')">Vocabulary</button>
+</div>
+
+<div id="w4-lit" class="subcontent active">
+<div class="card">
+<h3>Literacy Skills 4</h3>
+<p><strong>Source:</strong> :contentReference[oaicite:0]{index=0}</p>
+
+<p>Who is Snapdragon?</p>
+<textarea></textarea>
+<input type="file">
+
+<p>Who are the two people?</p>
+<textarea></textarea>
+<input type="file">
+
+<p>How do feelings change?</p>
+<textarea></textarea>
+<input type="file">
+
+</div>
+</div>
+
+<div id="w4-vocab" class="subcontent">
 <div class="card">
 <h3>Vocabulary 4</h3>
 <p><strong>Source:</strong> :contentReference[oaicite:1]{index=1}</p>
 
-<p><b>isolated (adjective)</b> — separated from others</p>
-<label>Practice Sentence 1</label><textarea></textarea>
-<label>Practice Sentence 2</label><textarea></textarea>
-
-<p><b>uneasy (adjective)</b> — slightly worried or uncomfortable</p>
-<label>Practice Sentence 1</label><textarea></textarea>
-<label>Practice Sentence 2</label><textarea></textarea>
-
-<p><b>withdrawn (adjective)</b> — pulling away from others</p>
-<label>Practice Sentence 1</label><textarea></textarea>
-<label>Practice Sentence 2</label><textarea></textarea>
-
-<p><b>cautiously (adverb)</b> — with care or fear, carefully</p>
-<label>Practice Sentence 1</label><textarea></textarea>
-<label>Practice Sentence 2</label><textarea></textarea>
-
-<p><b>gradually (adverb)</b> — over time, not all at once</p>
-<label>Practice Sentence 1</label><textarea></textarea>
-<label>Practice Sentence 2</label><textarea></textarea>
-
-</div>
-</section>
-
-<!-- WEEK 7 -->
-<section>
-<h2>Week 7</h2>
-
-<div class="card">
-<h3>Literacy Skills 7</h3>
-<p><strong>Source:</strong> :contentReference[oaicite:2]{index=2}</p>
-
-<p>What is revealed about Lou?</p>
-<textarea></textarea>
-<input type="file">
-
-<p>How does Jacks know Snap’s grandmother?</p>
-<textarea></textarea>
-<input type="file">
-
-<p>Inference about Jacks’ childhood</p>
-<textarea></textarea>
-<input type="file">
-
-<p>Research about 1960s</p>
-<textarea></textarea>
-<input type="file">
-
-</div>
-
-<div class="card">
-<h3>Vocabulary 7</h3>
-<p><strong>Source:</strong> :contentReference[oaicite:3]{index=3}</p>
-
-<p><b>unconventional</b></p>
-<textarea></textarea><textarea></textarea>
-
-<p><b>persistent</b></p>
-<textarea></textarea><textarea></textarea>
-
-<p><b>stubborn</b></p>
-<textarea></textarea><textarea></textarea>
-
-<p><b>unexpectedly</b></p>
-<textarea></textarea><textarea></textarea>
-
-<p><b>extremely</b></p>
-<textarea></textarea><textarea></textarea>
-
-</div>
-</section>
-
-<!-- Repeat same structure for Weeks 8, 9, 10, 12 -->
-
-<section>
-<h2>Character Relationship Map</h2>
-<div class="card">
-<p>Snap → main character</p>
-<p>Jacks → mentor</p>
-<p>Lulu → identity journey</p>
-<p>Mom → support</p>
-</div>
-</section>
-
-</div>
-</body>
-</html>
+<p><b
