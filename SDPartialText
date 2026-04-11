@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapdragon Study Portal</title>
+    <style>
+        :root {
+            --snap-pink: #FF1493;
+            --snap-bg: #FFF0F5;
+            --snap-dark: #333;
+            --white: #ffffff;
+            --nav-bg: #444;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--snap-bg);
+            color: var(--snap-dark);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--snap-pink);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Navigation */
+        .tabs {
+            display: flex;
+            overflow-x: auto;
+            background: var(--nav-bg);
+            border-radius: 12px 12px 0 0;
+            scrollbar-width: none;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 10px;
+            border: none;
+            background: none;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--snap-pink);
+            box-shadow: inset 0 -3px 0 white;
+        }
+
+        /* Content Areas */
+        .content-container {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 0 0 12px 12px;
+            min-height: 70vh;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .pane { display: none; animation: fadeIn 0.3s ease; }
+        .pane.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Typography & Layout */
+        h2 { color: var(--snap-pink); border-bottom: 3px solid var(--snap-pink); display: inline-block; margin-bottom: 20px; }
+        .section-box { margin-bottom: 35px; border-left: 5px solid var(--snap-pink); padding: 15px; background: #fffbff; border-radius: 0 8px 8px 0; }
+        .section-title { font-weight: bold; color: var(--snap-pink); font-size: 1.2rem; display: block; margin-bottom: 10px; text-transform: uppercase; }
+        
+        .entry { margin-bottom: 12px; padding: 12px; background: #fafafa; border: 1px solid #eee; border-radius: 8px; }
+        .word-bold { font-weight: bold; color: var(--snap-pink); }
+        .starter { color: #666; font-style: italic; background: #f4f4f4; padding: 6px 10px; border-radius: 4px; display: block; margin-top: 8px; border-left: 3px solid #ccc; }
+
+        /* Gallery */
+        .gallery { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+        .page-wrap { width: 100%; max-width: 750px; text-align: center; }
+        .page-wrap img { width: 100%; height: auto; border: 6px solid var(--snap-pink); border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .page-label { margin-top: 10px; font-weight: bold; color: var(--snap-pink); font-size: 1.1rem; display: block; }
+
+        ul { padding-left: 20px; }
+        li { margin-bottom: 20px; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Snapdragon Study Portal</h1>
+</header>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="openPane(event, 'Literacy')">Literacy Skills</button>
+    <button class="tab-btn" onclick="openPane(event, 'Vocabulary')">Vocabulary</button>
+    <button class="tab-btn" onclick="openPane(event, 'InText')">In-Text Support</button>
+    <button class="tab-btn" onclick="openPane(event, 'Pages')">Pages (1-91)</button>
+</div>
+
+<div class="content-container">
+
+    <div id="Literacy" class="pane active">
+        <h2>Reading Comprehension & Scaffolds</h2>
+        
+        <div class="section-box">
+            <span class="section-title">Week 7: Identity & History (76-103)</span>
+            <ul>
+                <li><strong>Lou's Identity:</strong> What do we learn about Lou in this section? How does the gift from Snap’s mom change Lou’s mood?
+                    <span class="starter">Sentence Starter: At first, Lou feels (adjective) about the item because...</span>
+                </li>
+                <li><strong>Historical Context:</strong> In the 1960s, would life have been easy for Jacks and Snap’s granny?
+                    <span class="starter">Sentence Starter: Life would have been difficult because in the 1960s, gay people were treated ____.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section-box">
+            <span class="section-title">Week 8: Roles & Outsiders (103-126)</span>
+            <ul>
+                <li><strong>The Name "Lulu":</strong> Why is it important that Snap starts using the name Lulu on page 107?
+                    <span class="starter">Sentence Starter: It is important that Snap uses the name Lulu because it shows ____.</span>
+                </li>
+                <li><strong>Witch Roles:</strong> Jacks says witches "don't fit into the roles we're supposed to." Who else in the book doesn't fit?
+                    <span class="starter">Sentence Starter: Lulu does not fit into the role of ____ because ____.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section-box">
+            <span class="section-title">Week 12: Change over Time (182-211)</span>
+            <ul>
+                <li><strong>Magic & Emotion:</strong> When Snap gets angry on pages 201-202, what happens? Is she surprised?
+                    <span class="starter">Sentence Starter: When Snap gets angry, she (action). I think she was/was not surprised because...</span>
+                </li>
+                <li><strong>Character Growth:</strong> Why does Jacks apologize to Snap on page 208?
+                    <span class="starter">Sentence Starter: Jacks apologizes because she realized she was ____.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="Vocabulary" class="pane">
+        <h2>Core Vocabulary</h2>
+        <div class="entry"><span class="word-bold">Isolated:</span> Separated from others</div>
+        <div class="entry"><span class="word-bold">Uneasy:</span> Slightly worried or uncomfortable</div>
+        <div class="entry"><span class="word-bold">Withdrawn:</span> Pulling away from others</div>
+        <div class="entry"><span class="word-bold">Guarded:</span> Careful about sharing feelings</div>
+        <div class="entry"><span class="word-bold">Unconventional:</span> Doing things differently than "normal"</div>
+        <div class="entry"><span class="word-bold">Persistent:</span> Continuing even if it is difficult</div>
+        <div class="entry"><span class="word-bold">Progressive:</span> Liking new ideas or social acceptance</div>
+    </div>
+
+    <div id="InText" class="pane">
+        <h2>Book Word Support</h2>
+        <div class="entry"><span class="word-bold">Patched (p. 8):</span> Used to describe Jacks' house/style.</div>
+        <div class="entry"><span class="word-bold">Maggots (p. 12):</span> What the schoolkids pushed Snap into.</div>
+        <div class="entry"><span class="word-bold">Blech (p. 21):</span> An expression of disgust.</div>
+        <div class="entry"><span class="word-bold">Scabs (p. 25):</span> Part of the healing/bone process.</div>
+        <div class="entry"><span class="word-bold">Bound (p. 27):</span> Tied or jumping forward.</div>
+    </div>
+
+    <div id="Pages" class="pane">
+        <h2>Book Gallery</h2>
+        <div class="gallery">
+            <div class="page-wrap"><img src="00_Title Cover.jpg"><span class="page-label">Cover</span></div>
+            <div class="page-wrap"><img src="01_Title.jpg"><span class="page-label">Title Page 1</span></div>
+            <div class="page-wrap"><img src="02_Title.jpg"><span class="page-label">Title Page 2</span></div>
+            <script>
+                const container = document.querySelector('.gallery');
+                // Updated to include all 91 pages
+                for (let i = 1; i <= 91; i++) {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'page-wrap';
+                    wrap.innerHTML = `<img src="pg${i}.jpg"><span class="page-label">Page ${i}</span>`;
+                    container.appendChild(wrap);
+                }
+            </script>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function openPane(evt, paneId) {
+        let i, panes, tablinks;
+        panes = document.getElementsByClassName("pane");
+        for (i = 0; i < panes.length; i++) {
+            panes[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(paneId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
