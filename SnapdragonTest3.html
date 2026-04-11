@@ -1,190 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Snapdragon Course</title>
+<div class="card">
+<h3>Quick Check Quiz</h3>
 
-<style>
-:root {
-  --bg:#fff;
-  --text:#000;
-  --card:#f2f2f2;
-}
-.dark {
-  --bg:#121212;
-  --text:#fff;
-  --card:#1e1e1e;
-}
+<form id="quizForm">
 
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial;
-  margin:0;
-}
+<p>1. How does Snap feel at the start?</p>
+<label><input type="radio" name="q1" value="a"> Confident</label><br>
+<label><input type="radio" name="q1" value="b"> Unsure</label><br>
 
-header {
-  background:#2c3e50;
-  color:white;
-  padding:20px;
-  text-align:center;
-}
+<p>2. What is a theme of the story?</p>
+<label><input type="radio" name="q2" value="a"> Sports</label><br>
+<label><input type="radio" name="q2" value="b"> Identity</label><br>
 
-.container { padding:20px;}
+<button type="button" onclick="gradeQuiz()">Submit Quiz</button>
 
-.tabs, .subtabs {
-  display:flex;
-  flex-wrap:wrap;
-}
+</form>
 
-button {
-  margin:5px;
-  padding:10px;
-  cursor:pointer;
-}
-
-.tabcontent, .subcontent {
-  display:none;
-}
-
-.active { display:block; }
-
-.card {
-  background:var(--card);
-  padding:15px;
-  margin-top:10px;
-}
-
-textarea {
-  width:100%;
-  min-height:80px;
-  margin-bottom:10px;
-}
-</style>
+<p id="quizResult"></p>
+</div>
 
 <script>
-function openTab(e, id){
-let tabs=document.querySelectorAll('.tabcontent');
-tabs.forEach(t=>t.style.display='none');
+function gradeQuiz(){
+let score = 0;
 
-document.getElementById(id).style.display='block';
+if(document.querySelector('input[name="q1"]:checked')?.value === "b") score++;
+if(document.querySelector('input[name="q2"]:checked')?.value === "b") score++;
+
+document.getElementById("quizResult").innerText =
+"Score: " + score + "/2";
 }
-
-function openSub(e,id){
-let parent=e.target.closest('.tabcontent');
-parent.querySelectorAll('.subcontent').forEach(c=>c.style.display='none');
-document.getElementById(id).style.display='block';
-}
-
-function toggleDark(){
-document.body.classList.toggle('dark');
-}
-
-function largeText(){ document.body.style.fontSize="20px"; }
-function normalText(){ document.body.style.fontSize="16px"; }
 </script>
-
-</head>
-
-<body>
-
-<header>
-<h1>Snapdragon by Kat Leyh</h1>
-<p>Literacies II – NTID</p>
-</header>
-
-<div class="container">
-
-<div>
-<button onclick="toggleDark()">Dark Mode</button>
-<button onclick="largeText()">Large Text</button>
-<button onclick="normalText()">Normal Text</button>
-</div>
-
-<!-- WEEK TABS -->
-<div class="tabs" role="tablist">
-<button onclick="openTab(event,'w4')" role="tab">Week 4</button>
-<button onclick="openTab(event,'w7')" role="tab">Week 7</button>
-<button onclick="openTab(event,'w8')" role="tab">Week 8</button>
-<button onclick="openTab(event,'w9')" role="tab">Week 9</button>
-<button onclick="openTab(event,'w10')" role="tab">Week 10</button>
-<button onclick="openTab(event,'w12')" role="tab">Week 12</button>
-</div>
-
-<!-- WEEK 4 -->
-<div id="w4" class="tabcontent active">
-<h2>Week 4</h2>
-
-<div class="subtabs">
-<button onclick="openSub(event,'w4-lit')">Literacy</button>
-<button onclick="openSub(event,'w4-vocab')">Vocabulary</button>
-</div>
-
-<div id="w4-lit" class="subcontent active">
-<div class="card">
-<h3>Literacy Skills 4</h3>
-<p><strong>Source:</strong> :contentReference[oaicite:0]{index=0}</p>
-
-<p>Who is Snapdragon?</p>
-<textarea></textarea>
-<input type="file">
-
-<p>Who are the two people?</p>
-<textarea></textarea>
-<input type="file">
-
-<p>How do feelings change?</p>
-<textarea></textarea>
-<input type="file">
-
-</div>
-</div>
-
-<div id="w4-vocab" class="subcontent">
-<div class="card">
-<h3>Vocabulary 4</h3>
-<p><strong>Source:</strong> :contentReference[oaicite:1]{index=1}</p>
-
-<p><b>isolated</b></p>
-<textarea></textarea><textarea></textarea>
-
-<p><b>uneasy</b></p>
-<textarea></textarea><textarea></textarea>
-
-</div>
-</div>
-
-</div>
-
-<!-- WEEK 7 -->
-<div id="w7" class="tabcontent">
-<h2>Week 7</h2>
-
-<div class="subtabs">
-<button onclick="openSub(event,'w7-lit')">Literacy</button>
-<button onclick="openSub(event,'w7-vocab')">Vocabulary</button>
-</div>
-
-<div id="w7-lit" class="subcontent active">
-<div class="card">
-<p><strong>Source:</strong> :contentReference[oaicite:2]{index=2}</p>
-<textarea></textarea>
-<input type="file">
-</div>
-</div>
-
-<div id="w7-vocab" class="subcontent">
-<div class="card">
-<p><strong>Source:</strong> :contentReference[oaicite:3]{index=3}</p>
-<textarea></textarea><textarea></textarea>
-</div>
-</div>
-
-</div>
-
-<!-- Repeat same pattern for Weeks 8, 9, 10, 12 -->
-
-</div>
-
-</body>
-</html>
