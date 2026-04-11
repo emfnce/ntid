@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Snapdragon Interactive Course</title>
+
+<style>
+body { font-family: Arial; margin:0; background:#f4f6f8;}
+header { background:#2c3e50; color:white; padding:20px; text-align:center;}
+.container { padding:20px;}
+.tabs, .subtabs { display:flex; flex-wrap:wrap; margin-bottom:10px;}
+button { padding:10px; margin:3px; border:none; background:#3498db; color:white; border-radius:5px; cursor:pointer;}
+button.active { background:#2c3e50;}
+.content, .subcontent { display:none; background:white; padding:15px; border-radius:8px;}
+.content.active, .subcontent.active { display:block;}
+.card { background:#ecf0f1; padding:10px; margin:10px 0; border-radius:6px;}
+textarea { width:100%; height:100px;}
+.progress-bar { width:100%; background:#ddd; border-radius:10px;}
+.progress { width:0%; height:15px; background:#27ae60; border-radius:10px;}
+</style>
+
+<script>
+function openTab(evt, tabName){
+let contents=document.getElementsByClassName("content");
+for(let i=0;i<contents.length;i++){contents[i].classList.remove("active");}
+let buttons=document.getElementsByClassName("tab-btn");
+for(let i=0;i<buttons.length;i++){buttons[i].classList.remove("active");}
+document.getElementById(tabName).classList.add("active");
+evt.currentTarget.classList.add("active");
+}
+
+function openSubTab(evt, subName){
+let contents=evt.currentTarget.closest(".content").getElementsByClassName("subcontent");
+for(let i=0;i<contents.length;i++){contents[i].classList.remove("active");}
+let buttons=evt.currentTarget.parentNode.getElementsByTagName("button");
+for(let i=0;i<buttons.length;i++){buttons[i].classList.remove("active");}
+document.getElementById(subName).classList.add("active");
+evt.currentTarget.classList.add("active");
+}
+
+function updateProgress(){
+let bar=document.getElementById("progressFill");
+let w=parseInt(bar.style.width)||0;
+bar.style.width=Math.min(w+10,100)+"%";
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<h1>Snapdragon by Kat Leyh</h1>
+<p>Literacies II – NTID</p>
+<p>Learn characters, vocabulary, and story meaning.</p>
+</header>
+
+<div class="container">
+
+<div class="progress-bar"><div id="progressFill" class="progress"></div></div>
+<button onclick="updateProgress()">Mark Progress</button>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="openTab(event,'week4')">Week 4</button>
+<button class="tab-btn" onclick="openTab(event,'week7')">Week 7</button>
+<button class="tab-btn" onclick="openTab(event,'week8')">Week 8</button>
+<button class="tab-btn" onclick="openTab(event,'week9')">Week 9</button>
+<button class="tab-btn" onclick="openTab(event,'week10')">Week 10</button>
+<button class="tab-btn" onclick="openTab(event,'week12')">Week 12</button>
+<button class="tab-btn" onclick="openTab(event,'map')">Relationship Map</button>
+</div>
+
+<!-- TEMPLATE FUNCTIONAL BLOCK -->
+<script>
+function weekTemplate(week){
+return `
+<div class="subtabs">
+<button onclick="openSubTab(event,'${week}-lit')" class="active">Literacy</button>
+<button onclick="openSubTab(event,'${week}-vocab')">Vocabulary</button>
+<button onclick="openSubTab(event,'${week}-intext')">In-Text</button>
+<button onclick="openSubTab(event,'${week}-pages')">Pages</button>
+</div>`;
+}
+</script>
+
+<!-- WEEK 4 -->
+<div id="week4" class="content active">
+<h2>Week 4</h2>
+<script>document.write(weekTemplate('w4'))</script>
+
+<div id="w4-lit" class="subcontent active">
+<div class="card">
+<h3>Literacy Skills 4</h3>
+<p><strong>Source:</strong> :contentReference[oaicite:0]{index=0}</p>
+
+<p>Answer questions #1-3 in 3 sentences.</p>
+<textarea placeholder="Who is Snapdragon?"></textarea>
+<textarea placeholder="Who are the two people?"></textarea>
+<textarea placeholder="How do feelings change?"></textarea>
+</div>
+</div>
+
+<div id="w4-vocab" class="subcontent">
+<div class="card">
+<h3>Vocabulary 4</h3>
+<p><strong>Source:</strong> :contentReference[oaicite:1]{index=1}</p>
+<ul>
+<li>isolated</li><li>uneasy</li><li>withdrawn</li><li>cautiously</li><li>gradually</li>
+</ul>
+<textarea placeholder="Write sentences..."></textarea>
+</div>
+</div>
+
+<div id="w4-intext" class="subcontent"><div class="card">Support words</div></div>
+<div id="w4-pages" class="subcontent"><div class="card">Pages 1–29</div></div>
+</div>
+
+<!-- WEEK 7 -->
+<div id="week7" class="content">
+<h2>Week 7</h2>
+<script>document.write(weekTemplate('w7'))</script>
+
+<div id="w7-lit" class="subcontent active">
+<div class="card">
+<p><strong>Source:</strong> :contentReference[oaicite:2]{index=2}</p>
+<textarea placeholder="Lou identity"></textarea>
+<textarea placeholder="Jacks + grandmother"></textarea>
+<textarea placeholder="1960s context"></textarea>
+</div>
+</div>
+
+<div id="w7-vocab" class="subcontent">
+<div class="card">
+<p><strong>Source:</strong> :contentReference[oaicite:3]{index=3}</p>
+<ul><li>unconventional</li><li>persistent</li><li>stubborn</li><li>unexpectedly</li><li>extremely</li></ul>
+<textarea></textarea>
+</div>
+</div>
+
+<div id="w7-intext" class="subcontent"><div class="card">Support</div></div>
+<div id="w7-pages" class="subcontent"><div class="card">Pages 76–103</div></div>
+</div>
+
+<!-- WEEK 8 -->
+<div id="week8" class="content">
+<h2>Week 8</h2>
+<script>document.write(weekTemplate('w8'))</script>
+
+<div id="w8-lit" class="subcontent active">
+<div class="card">
+<p><strong>Source:</strong> :contentReference[oaicite:4]{index=4}</p>
+<textarea></textarea>
+</div>
+</div>
+
+<div id="w8-vocab" class="subcontent">
+<div class="card">
+<p><strong>Source:</strong> :contentReference[oaicite:5]{index=5}</p>
+<ul><li>astonished</li><li>assertive</li><li>aggressive</li><li>progressive</li><li>immediately</li></ul>
+<textarea></textarea>
+</div>
+</div>
+
+<div id="w8-intext" class="subcontent"><div class="card">Support</div></div>
+<div id="w8-pages" class="subcontent"><div class="card">Pages 103–126</div></div>
+</div>
+
+<!-- WEEK 9 -->
+<div id="week9" class="content">
+<h2>Week 9</h2>
+<script>document.write(weekTemplate('w9'))</script>
+
+<div id="w9-lit" class="subcontent active">
+<div class="card">
+<p><strong>Source:</strong> :contentReference[oaicite:6]{index=6}</p>
+<textarea></textarea>
+</div>
+</div>
+
+<div id="w9-vocab" class="subcontent">
+<div class="card">
+<p><strong>Source:</strong> :contentReference[oaicite:7]{index=7}</p>
+<ul><li>skeptical</li><li>precise</li><li>logical</li><li>directly</li><li>protectively</li></ul>
+<textarea></textarea>
+</div>
+</div>
+
+<div id="w9-intext" class="subcontent"><div class="card">Support</div></div>
+<div id="w9-pages" class="subcontent"><div class="card">Pages 126–152</div></div>
+</div>
+
+<!-- WEEK 10 -->
+<div id="week10" class="content">
+<h2>Week 10</h2>
+<script>document.write(weekTemplate('w10'))</script>
+
+<div id="w10-lit" class="subcontent active">
+<div class="card">
+<p><strong>Source:</strong> :contentReference[oaicite:8]{index=8}</p>
+<textarea></textarea>
+</div>
+</div>
+
+<div id="w10-vocab" class="subcontent">
+<div class="card">
+<p><strong>Source:</strong> :contentReference[oaicite:9]{index=9}</p>
+<ul><li>startled</li><li>focused</li><li>determined</li><li>instantly</li><li>patiently</li></ul>
+<textarea></textarea>
+</div>
+</div>
+
+<div id="w10-intext" class="subcontent"><div class="card">Support</div></div>
+<div id="w10-pages" class="subcontent"><div class="card">Pages 153–182</div></div>
+</div>
+
+<!-- WEEK 12 -->
+<div id="week12" class="content">
+<h2>Week 12</h2>
+<script>document.write(weekTemplate('w12'))</script>
+
+<div id="w12-lit" class="subcontent active">
+<div class="card">
+<p><strong>Source:</strong> :contentReference[oaicite:10]{index=10}</p>
+<textarea></textarea>
+</div>
+</div>
+
+<div id="w12-vocab" class="subcontent"><div class="card">Add if needed</div></div>
+<div id="w12-intext" class="subcontent"><div class="card">Support</div></div>
+<div id="w12-pages" class="subcontent"><div class="card">Pages 182–211</div></div>
+</div>
+
+<!-- RELATIONSHIP MAP -->
+<div id="map" class="content">
+<h2>Character Map</h2>
+<div class="card">
+<p>Snap → main</p>
+<p>Jacks → mentor</p>
+<p>Lulu → identity</p>
+<p>Mom → support</p>
+</div>
+</div>
+
+</div>
+</body>
+</html>
