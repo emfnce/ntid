@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Snapdragon Interactive Course</title>
+
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --card: #f2f2f2;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  font-size: 16px;
+}
+
+.dark {
+  --bg: #121212;
+  --text: #ffffff;
+  --card: #1e1e1e;
+}
+
+header {
+  padding: 20px;
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+button {
+  padding: 8px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.card {
+  background: var(--card);
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 8px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 80px;
+  margin-bottom: 10px;
+}
+
+input[type="file"] {
+  margin-bottom: 15px;
+}
+
+.controls {
+  margin-bottom: 15px;
+}
+
+</style>
+
+<script>
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+function increaseText() {
+  document.body.style.fontSize = "20px";
+}
+
+function normalText() {
+  document.body.style.fontSize = "16px";
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>Snapdragon by Kat Leyh</h1>
+<p>Literacies II – NTID</p>
+</header>
+
+<div class="container">
+
+<div class="controls">
+<button onclick="toggleDark()">Toggle Dark Mode</button>
+<button onclick="increaseText()">Large Text</button>
+<button onclick="normalText()">Normal Text</button>
+</div>
+
+<!-- WEEK 4 -->
+<section aria-labelledby="week4">
+<h2 id="week4">Week 4</h2>
+
+<div class="card">
+<h3>Literacy Skills 4</h3>
+
+<p><strong>Source:</strong> :contentReference[oaicite:0]{index=0}</p>
+
+<p>Who is Snapdragon at the beginning of the story?</p>
+<label>Response</label>
+<textarea></textarea>
+<label>Upload Image</label>
+<input type="file" accept="image/*">
+
+<p>Who are the two main people Snapdragon meets?</p>
+<textarea></textarea>
+<input type="file" accept="image/*">
+
+<p>How do Snap’s feelings change?</p>
+<textarea></textarea>
+<input type="file" accept="image/*">
+
+<p>How does the author show emotions without words?</p>
+<textarea></textarea>
+<input type="file" accept="image/*">
+
+<p>Quick Questions</p>
+<textarea></textarea>
+<input type="file" accept="image/*">
+
+</div>
+
+<div class="card">
+<h3>Vocabulary 4</h3>
+<p><strong>Source:</strong> :contentReference[oaicite:1]{index=1}</p>
+
+<p><b>isolated (adjective)</b> — separated from others</p>
+<label>Practice Sentence 1</label><textarea></textarea>
+<label>Practice Sentence 2</label><textarea></textarea>
+
+<p><b>uneasy (adjective)</b> — slightly worried or uncomfortable</p>
+<label>Practice Sentence 1</label><textarea></textarea>
+<label>Practice Sentence 2</label><textarea></textarea>
+
+<p><b>withdrawn (adjective)</b> — pulling away from others</p>
+<label>Practice Sentence 1</label><textarea></textarea>
+<label>Practice Sentence 2</label><textarea></textarea>
+
+<p><b>cautiously (adverb)</b> — with care or fear, carefully</p>
+<label>Practice Sentence 1</label><textarea></textarea>
+<label>Practice Sentence 2</label><textarea></textarea>
+
+<p><b>gradually (adverb)</b> — over time, not all at once</p>
+<label>Practice Sentence 1</label><textarea></textarea>
+<label>Practice Sentence 2</label><textarea></textarea>
+
+</div>
+</section>
+
+<!-- WEEK 7 -->
+<section>
+<h2>Week 7</h2>
+
+<div class="card">
+<h3>Literacy Skills 7</h3>
+<p><strong>Source:</strong> :contentReference[oaicite:2]{index=2}</p>
+
+<p>What is revealed about Lou?</p>
+<textarea></textarea>
+<input type="file">
+
+<p>How does Jacks know Snap’s grandmother?</p>
+<textarea></textarea>
+<input type="file">
+
+<p>Inference about Jacks’ childhood</p>
+<textarea></textarea>
+<input type="file">
+
+<p>Research about 1960s</p>
+<textarea></textarea>
+<input type="file">
+
+</div>
+
+<div class="card">
+<h3>Vocabulary 7</h3>
+<p><strong>Source:</strong> :contentReference[oaicite:3]{index=3}</p>
+
+<p><b>unconventional</b></p>
+<textarea></textarea><textarea></textarea>
+
+<p><b>persistent</b></p>
+<textarea></textarea><textarea></textarea>
+
+<p><b>stubborn</b></p>
+<textarea></textarea><textarea></textarea>
+
+<p><b>unexpectedly</b></p>
+<textarea></textarea><textarea></textarea>
+
+<p><b>extremely</b></p>
+<textarea></textarea><textarea></textarea>
+
+</div>
+</section>
+
+<!-- Repeat same structure for Weeks 8, 9, 10, 12 -->
+
+<section>
+<h2>Character Relationship Map</h2>
+<div class="card">
+<p>Snap → main character</p>
+<p>Jacks → mentor</p>
+<p>Lulu → identity journey</p>
+<p>Mom → support</p>
+</div>
+</section>
+
+</div>
+</body>
+</html>
