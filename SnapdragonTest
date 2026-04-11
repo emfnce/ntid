@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapdragon: Interactive Learning Portal</title>
+    <style>
+        :root {
+            --snap-pink: #FF1493;
+            --snap-light-pink: #FFF0F5;
+            --snap-dark: #2d2d2d;
+            --white: #ffffff;
+            --shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            background-color: var(--snap-light-pink);
+            color: var(--snap-dark);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--snap-pink);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background-color: var(--snap-dark);
+            color: var(--white);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--snap-pink);
+        }
+
+        /* Content Container */
+        .main-container {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            min-height: 500px;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Weekly Cards */
+        .week-box {
+            border: 2px solid var(--snap-pink);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        h2 { color: var(--snap-pink); margin-top: 0; }
+        h3 { border-bottom: 2px solid #eee; padding-bottom: 5px; }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .vocab-card {
+            background: #fdfdfd;
+            border: 1px solid #ffb6c1;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .page-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .page-item {
+            background: var(--snap-pink);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        /* Scoring Guidance Callout */
+        .guidance {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--snap-pink);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Snapdragon Study Portal</h1>
+    <p>Visual Narratives & Vocabulary for Weeks 4-10</p>
+</header>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="openTab(event, 'literacy')">Literacy Skills</button>
+    <button class="tab-btn" onclick="openTab(event, 'vocabulary')">Vocabulary</button>
+    <button class="tab-btn" onclick="openTab(event, 'intext')">In-Text Vocabulary</button>
+    <button class="tab-btn" onclick="openTab(event, 'pages')">Pages</button>
+</div>
+
+<div class="main-container">
+    <div class="guidance">
+        <strong>Master Teacher Tip:</strong> Use visual evidence (body language, panels) to get a <b>Score 5</b>! [cite: 23]
+    </div>
+
+    <div id="literacy" class="content-section active">
+        <h2>Weekly Reading Comprehension</h2>
+        
+        <div class="week-box">
+            <h3>Week 4 (Pages 1-29)</h3>
+            <ul>
+                <li>Who is Snapdragon at the beginning? [cite: 71]</li>
+                <li>How do her feelings about Lou and Jacks change? [cite: 73, 74]</li>
+                <li>Find 3 frames: Explain the emotions shown without words. [cite: 75, 76]</li>
+            </ul>
+        </div>
+
+        <div class="week-box">
+            <h3>Week 5 (Pages 30-48)</h3>
+            <ul>
+                <li>What does the witch (Jacks) want Snap's help with? [cite: 111]</li>
+                <li>How does Snapdragon feel about the anatomy book? [cite: 116]</li>
+                <li>Predict: Who will Snap invite over? [cite: 121]</li>
+            </ul>
+        </div>
+
+        <div class="week-box">
+            <h3>Week 6 (Pages 48-76)</h3>
+            <ul>
+                <li>Summarize the story of "One-Eyed Tom" (p. 53-56). [cite: 151]</li>
+                <li>What does Jacks share about why she claps at roadkill? [cite: 163]</li>
+                <li>What two explanations does Jacks give for her eyepatch? [cite: 167]</li>
+            </ul>
+        </div>
+
+        <div class="week-box">
+            <h3>Week 7 (Pages 76-103)</h3>
+            <ul>
+                <li>What was the relationship between Jacks and Snap’s granny? [cite: 199]</li>
+                <li>Inference: Did Jacks have a good relationship with her parents? [cite: 201]</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="vocabulary" class="content-section">
+        <h2>Core Vocabulary Words</h2>
+        
+        <div class="week-box">
+            <h3>Week 4: Feelings</h3>
+            <div class="vocab-grid">
+                <div class="vocab-card"><strong>Isolated:</strong> Separated from others [cite: 65]</div>
+                <div class="vocab-card"><strong>Uneasy:</strong> Slightly worried [cite: 66]</div>
+                <div class="vocab-card"><strong>Withdrawn:</strong> Pulling away [cite: 67]</div>
+            </div>
+        </div>
+
+        <div class="week-box">
+            <h3>Week 5: Action</h3>
+            <div class="vocab-grid">
+                <div class="vocab-card"><strong>Guarded:</strong> Careful with feelings [cite: 105]</div>
+                <div class="vocab-card"><strong>Hesitant:</strong> Slow to act (nervous) [cite: 106]</div>
+                <div class="vocab-card"><strong>Abruptly:</strong> Very quickly [cite: 109]</div>
+            </div>
+        </div>
+
+        <div class="week-box">
+            <h3>Week 7: Traits</h3>
+            <div class="vocab-grid">
+                <div class="vocab-card"><strong>Unconventional:</strong> Doing things differently [cite: 190]</div>
+                <div class="vocab-card"><strong>Persistent:</strong> Not stopping [cite: 191]</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="intext" class="content-section">
+        <h2>Vocabulary Support for Reading</h2>
+        <p>Use these words to help you understand specific pages:</p>
+        
+        <div class="week-box">
+            <h3>Key Book Terms</h3>
+            <ul>
+                <li><strong>Patched (p. 8):</strong> To fix something with scraps. [cite: 81]</li>
+                <li><strong>Maggots (p. 12):</strong> Small insects found on dead things. [cite: 83]</li>
+                <li><strong>Blech (p. 21):</strong> A sound for something gross. [cite: 84]</li>
+                <li><strong>Scabs (p. 25):</strong> Crusty skin over a healing cut. [cite: 85]</li>
+                <li><strong>Bound (p. 27):</strong> To leap or jump forward. [cite: 86]</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="pages" class="content-section">
+        <h2>Reading Assignments</h2>
+        <p>Click the page ranges below to view the book panels:</p>
+        
+        <div class="week-box">
+            <div class="page-list">
+                <div class="page-item">Pages 1-29 (Week 4)</div>
+                <div class="page-item">Pages 30-48 (Week 5)</div>
+                <div class="page-item">Pages 48-76 (Week 6)</div>
+                <div class="page-item">Pages 76-103 (Week 7)</div>
+                <div class="page-item">Pages 103-126 (Week 8)</div>
+                <div class="page-item">Pages 126-152 (Week 9)</div>
+                <div class="page-item">Pages 153-182 (Week 10)</div>
+            </div>
+        </div>
+        <p style="font-style: italic; color: #666;">Note: Visual evidence in these panels is required for your scoring. [cite: 23, 28]</p>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, content, tablinks;
+        content = document.getElementsByClassName("content-section");
+        for (i = 0; i < content.length; i++) {
+            content[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
