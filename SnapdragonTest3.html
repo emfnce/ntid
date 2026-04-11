@@ -3,80 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snapdragon Literacy & Vocabulary Course</title>
+    <title>Snapdragon: Interactive Literacy & Vocabulary Course</title>
     <style>
         :root {
             --hot-pink: #FF1493;
             --lime-green: #32CD32;
             --bg-color: #ffffff;
-            --text-color: #000000;
-            --container-bg: #f9f9f9;
-            --card-bg: #ffffff;
-            --border-color: #ddd;
-            --font-size: 1.2rem;
+            --text-color: #1a1a1a;
+            --card-bg: #fdfdfd;
+            --border-color: #cccccc;
+            --tab-text: #000000;
         }
 
         [data-theme="dark"] {
             --bg-color: #121212;
-            --text-color: #ffffff;
-            --container-bg: #1e1e1e;
-            --card-bg: #2d2d2d;
-            --border-color: #444;
+            --text-color: #f0f0f0;
+            --card-bg: #1e1e1e;
+            --border-color: #444444;
+            --tab-text: #ffffff;
         }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
-            font-size: var(--font-size);
             margin: 0;
             padding: 20px;
-            transition: background 0.3s, color 0.3s;
+            transition: all 0.3s ease;
+            line-height: 1.6;
         }
 
         header {
             background-color: var(--hot-pink);
             color: white;
-            padding: 20px;
-            border-radius: 10px;
+            padding: 30px;
             text-align: center;
+            border-radius: 15px;
             margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
-        .accessibility-controls {
+        .controls {
             display: flex;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 15px;
+            margin-bottom: 25px;
         }
 
-        button.control-btn {
-            background-color: var(--lime-green);
-            color: black;
-            border: none;
-            padding: 10px 15px;
-            font-weight: bold;
-            border-radius: 5px;
+        .btn-control {
+            padding: 10px 20px;
             cursor: pointer;
+            border: 2px solid var(--lime-green);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 1rem;
         }
 
-        /* Weekly Tabs */
-        .week-tabs {
+        /* Main Tabs */
+        .main-tabs {
             display: flex;
             flex-wrap: wrap;
             gap: 5px;
-            margin-bottom: 5px;
+            margin-bottom: 0;
         }
 
         .tab-btn {
+            padding: 15px 10px;
+            cursor: pointer;
             background-color: var(--lime-green);
             color: black;
             border: 2px solid var(--lime-green);
-            padding: 12px 18px;
-            cursor: pointer;
-            font-weight: bold;
+            border-bottom: none;
             border-radius: 10px 10px 0 0;
-            flex-grow: 1;
+            font-weight: bold;
+            flex: 1 1 80px;
+            text-align: center;
+            transition: 0.2s;
         }
 
         .tab-btn.active {
@@ -86,86 +90,100 @@
         }
 
         /* Sub-Tabs */
+        .sub-tabs-container {
+            background: var(--card-bg);
+            border: 3px solid var(--hot-pink);
+            padding: 15px;
+            border-radius: 0 0 15px 15px;
+            margin-bottom: 30px;
+        }
+
         .sub-tabs {
             display: flex;
-            background-color: var(--container-bg);
-            padding: 10px;
-            border: 2px solid var(--border-color);
-            border-top: none;
             gap: 10px;
             margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
         }
 
-        .sub-btn {
-            background: white;
-            color: black;
-            border: 1px solid var(--border-color);
-            padding: 8px 15px;
+        .sub-tab-btn {
+            padding: 10px 15px;
             cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: #eee;
+            color: #333;
             border-radius: 5px;
-        }
-
-        .sub-btn.active {
-            background-color: var(--hot-pink);
-            color: white;
             font-weight: bold;
         }
 
-        /* Content Area */
-        .content-container {
-            background-color: var(--container-bg);
-            padding: 30px;
-            border-radius: 0 0 10px 10px;
-            border: 2px solid var(--border-color);
-            line-height: 1.6;
+        .sub-tab-btn.active {
+            background-color: var(--lime-green);
+            color: black;
+            border-color: var(--lime-green);
         }
 
-        .question-card {
-            background-color: var(--card-bg);
+        /* Content Sections */
+        .content-section {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .assignment-card {
+            border-left: 8px solid var(--hot-pink);
             padding: 20px;
             margin-bottom: 30px;
-            border-left: 8px solid var(--hot-pink);
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .sentence-starters {
-            font-style: italic;
-            color: #666;
-            margin-top: 10px;
+            background: rgba(255, 20, 147, 0.03);
+            border-radius: 0 10px 10px 0;
         }
 
         textarea {
             width: 100%;
-            height: 120px;
+            height: 100px;
             margin-top: 15px;
             padding: 12px;
-            font-size: 1rem;
             border: 2px solid var(--lime-green);
-            border-radius: 5px;
-            background-color: var(--bg-color);
+            border-radius: 8px;
+            font-size: 1.1rem;
+            background: var(--bg-color);
             color: var(--text-color);
         }
 
-        .image-placeholder {
+        .img-upload-box {
             margin-top: 15px;
-            padding: 15px;
             border: 2px dashed var(--hot-pink);
+            padding: 20px;
             text-align: center;
-            border-radius: 5px;
+            border-radius: 10px;
             background: rgba(255, 20, 147, 0.05);
+            cursor: pointer;
         }
 
-        /* Relationship Map */
-        .map-node {
-            display: inline-block;
-            padding: 15px 25px;
-            margin: 10px;
+        .vocab-item {
+            border: 2px solid var(--lime-green);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .relationship-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .node {
+            padding: 20px;
             background: var(--lime-green);
             color: black;
             font-weight: bold;
-            border: 3px solid var(--hot-pink);
-            border-radius: 20px;
+            border: 4px solid var(--hot-pink);
+            border-radius: 50%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .hidden { display: none; }
@@ -174,239 +192,191 @@
 <body>
 
 <header>
-    <h1>Snapdragon by Kat Leyh</h1>
-    <p>NTID Literacy Course | 2nd Grade Reading Level | College-Age Students</p>
-    <p><em>Learn to analyze characters, emotions, and new vocabulary!</em></p>
+    <h1>Snapdragon Course: Literacy & Vocabulary</h1>
+    <p>National Technical Institute for the Deaf | Master Lesson Plan</p>
+    <p><em>Goal: Analyze characters and build vocabulary through Kat Leyh's Snapdragon.</em></p>
 </header>
 
-<div class="accessibility-controls">
-    <button class="control-btn" onclick="adjustFont(2)">Increase Text Size</button>
-    <button class="control-btn" onclick="adjustFont(-2)">Decrease Text Size</button>
-    <button class="control-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+<div class="controls">
+    <button class="btn-control" onclick="adjustFont(2)">A+</button>
+    <button class="btn-control" onclick="adjustFont(-2)">A-</button>
+    <button class="btn-control" onclick="toggleTheme()">Toggle Dark Mode</button>
 </div>
 
-<div class="week-tabs" role="tablist">
-    <button class="tab-btn active" onclick="changeWeek(3)">Week 3</button>
-    <button class="tab-btn" onclick="changeWeek(4)">Week 4</button>
-    <button class="tab-btn" onclick="changeWeek(5)">Week 5</button>
-    <button class="tab-btn" onclick="changeWeek(6)">Week 6</button>
-    <button class="tab-btn" onclick="changeWeek(7)">Week 7</button>
-    <button class="tab-btn" onclick="changeWeek(8)">Week 8</button>
-    <button class="tab-btn" onclick="changeWeek(9)">Week 9</button>
-    <button class="tab-btn" onclick="changeWeek(10)">Week 10</button>
-    <button class="tab-btn" onclick="changeWeek(11)">Week 11</button>
-    <button class="tab-btn" onclick="changeWeek(12)">Week 12</button>
-    <button class="tab-btn" style="background: yellow;" onclick="showMap()">Relationship Map</button>
+<div class="main-tabs" role="tablist">
+    <button class="tab-btn active" onclick="setWeek(3)">Week 3</button>
+    <button class="tab-btn" onclick="setWeek(4)">Week 4</button>
+    <button class="tab-btn" onclick="setWeek(5)">Week 5</button>
+    <button class="tab-btn" onclick="setWeek(6)">Week 6</button>
+    <button class="tab-btn" onclick="setWeek(7)">Week 7</button>
+    <button class="tab-btn" onclick="setWeek(8)">Week 8</button>
+    <button class="tab-btn" onclick="setWeek(9)">Week 9</button>
+    <button class="tab-btn" onclick="setWeek(10)">Week 10</button>
+    <button class="tab-btn" onclick="setWeek(11)">Week 11</button>
+    <button class="tab-btn" onclick="setWeek(12)">Week 12</button>
+    <button class="tab-btn" style="background:#fff700; color:black;" onclick="showMap()">Character Map</button>
 </div>
 
-<div class="sub-tabs" id="subTabs">
-    <button class="sub-btn active" onclick="changeSub('literacy')">Literacy Skills</button>
-    <button class="sub-btn" onclick="changeSub('vocabulary')">Vocabulary Assignment</button>
-    <button class="sub-btn" onclick="changeSub('intext')">In-Text Vocabulary</button>
-    <button class="sub-btn" onclick="changeSub('pages')">Reading Pages</button>
-</div>
-
-<div class="content-container" id="content">
+<div class="sub-tabs-container">
+    <div class="sub-tabs" id="subTabs">
+        <button class="sub-tab-btn active" onclick="setSub('literacy')">Literacy Skills</button>
+        <button class="sub-tab-btn" onclick="setSub('vocabulary')">Vocabulary</button>
+        <button class="sub-tab-btn" onclick="setSub('intext')">In-Text Vocab</button>
+        <button class="sub-tab-btn" onclick="setSub('pages')">Reading Pages</button>
     </div>
+
+    <div id="content-area" class="content-section">
+        </div>
+</div>
 
 <script>
     let currentWeek = 3;
     let currentSub = 'literacy';
-    let currentFontSize = 20;
+    let fontSize = 18;
 
-    const data = {
+    const contentData = {
         4: {
-            literacy: `<h2>Literacy Skills 4</h2><p>Snapdragon pages 1-29</p>
-                <div class="question-card">
-                    <p><strong>1. Who is Snapdragon at the beginning of the story?</strong> (Personality, interests, home life, school life)</p>
+            literacy: `<h2>Literacy Skills 4: Snapdragon pages 1-29</h2>
+                <div class="assignment-card">
+                    <p><strong>1. Who is Snapdragon at the beginning of the story?</strong> (Personality, interests, home, school life)</p>
                     <textarea placeholder="Answer in 3+ full sentences..."></textarea>
-                    <div class="image-placeholder">Click to Add Picture</div>
+                    <div class="img-upload-box">Add Picture of Snap</div>
                 </div>
-                <div class="question-card">
-                    <p><strong>2. Who are the two main people Snapdragon meets?</strong> (Relationship to Snap, feelings about them)</p>
+                <div class="assignment-card">
+                    <p><strong>2. Who are the two main people Snapdragon meets?</strong> (Details, relationship, feelings)</p>
                     <textarea placeholder="Answer in 3+ full sentences..."></textarea>
-                    <div class="image-placeholder">Click to Add Picture</div>
+                    <div class="img-upload-box">Add Picture of Character</div>
                 </div>
-                <div class="question-card">
-                    <p><strong>3. How do Snapdragon’s feelings about Lou and Jacks change by the end of this section?</strong></p>
+                <div class="assignment-card">
+                    <p><strong>3. How do Snap’s feelings about Lou and Jacks change by the end of this section?</strong></p>
                     <textarea placeholder="Answer in 3+ full sentences..."></textarea>
-                    <div class="image-placeholder">Click to Add Picture</div>
                 </div>
-                <div class="question-card">
-                    <p><strong>4. How does the author show emotions without words?</strong> Find 3 frames showing face/actions.</p>
+                <div class="assignment-card">
+                    <p><strong>4. Emotion Analysis:</strong> Find three frames showing emotions without words.</p>
                     <textarea placeholder="Explain each picture in 1-2 sentences..."></textarea>
-                    <div class="image-placeholder">Click to Add Picture</div>
+                    <div class="img-upload-box">Upload 3 Frames</div>
                 </div>`,
-            vocabulary: "Please check Week 5 for vocabulary documents."
+            pages: `<h2>Reading Pages</h2><p>Read pages <strong>1-29</strong> for this week.</p>`
         },
         5: {
             vocabulary: `<h2>Vocabulary 5</h2>
-                <div class="question-card"><strong>guarded (adj)</strong> — careful about sharing feelings.<br>
+                <div class="vocab-item"><strong>guarded (adj)</strong> — careful about sharing feelings.
                     <textarea placeholder="Practice Sentence 1"></textarea><textarea placeholder="Practice Sentence 2"></textarea>
                 </div>
-                <div class="question-card"><strong>hesitant (adj)</strong> — slow to act because nervous/unsure.<br>
+                <div class="vocab-item"><strong>hesitant (adj)</strong> — slow to act because nervous/unsure.
                     <textarea placeholder="Practice Sentence 1"></textarea><textarea placeholder="Practice Sentence 2"></textarea>
                 </div>
-                <div class="question-card"><strong>energetic (adj)</strong> — with a lot of energy/action.<br>
+                <div class="vocab-item"><strong>energetic (adj)</strong> — with a lot of energy or action.
                     <textarea placeholder="Practice Sentence 1"></textarea><textarea placeholder="Practice Sentence 2"></textarea>
                 </div>
-                <div class="question-card"><strong>deliberately (adv)</strong> — on purpose.<br>
+                <div class="vocab-item"><strong>deliberately (adv)</strong> — on purpose.
                     <textarea placeholder="Practice Sentence 1"></textarea><textarea placeholder="Practice Sentence 2"></textarea>
                 </div>
-                <div class="question-card"><strong>abruptly (adv)</strong> — very quickly/unexpectedly.<br>
+                <div class="vocab-item"><strong>abruptly (adv)</strong> — very quickly/unexpectedly.
                     <textarea placeholder="Practice Sentence 1"></textarea><textarea placeholder="Practice Sentence 2"></textarea>
                 </div>`
         },
         7: {
-            literacy: `<h2>Literacy Skills 7</h2><p>Pages 76-103</p>
-                <div class="question-card"><p><strong>1. What is revealed about Lou’s identity?</strong></p>
-                    <p class="sentence-starters">Starters: Snap gives Lou a... At first, Lou feels... I can guess Lou's gender is...</p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>
-                <div class="question-card"><p><strong>2. How does Jacks know Snap's grandmother? What was the conflict?</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>
-                <div class="question-card"><p><strong>3. Did Jacks have a good relationship with their parents?</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>
-                <div class="question-card"><p><strong>4. Research: Life in the 1960s.</strong> (Civil Rights, Marriage, Treatment of gay people)</p>
-                    <textarea></textarea>
-                </div>`,
+            literacy: `<h2>Literacy Skills 7: pages 76-103</h2>
+                <div class="assignment-card"><p><strong>1. What is revealed about Lou’s identity?</strong></p><textarea></textarea></div>
+                <div class="assignment-card"><p><strong>2. How does Jacks know Snap’s grandmother? Conflict?</strong></p><textarea></textarea></div>
+                <div class="assignment-card"><p><strong>3. Research the 1960s:</strong> How were black and gay people treated?</p><textarea></textarea></div>`,
             vocabulary: `<h2>Vocabulary 7</h2>
-                <div class="question-card"><strong>unconventional (adj)</strong> — doing things differently than normal.<br>
-                    <textarea placeholder="Practice Sentence 1"></textarea><textarea placeholder="Practice Sentence 2"></textarea>
-                </div>
-                <div class="question-card"><strong>persistent (adj)</strong> — continuing even if difficult.<br>
-                    <textarea placeholder="Practice Sentence 1"></textarea><textarea placeholder="Practice Sentence 2"></textarea>
-                </div>
-                <div class="question-card"><strong>stubborn (adj)</strong> — unwilling to change mind.<br>
-                    <textarea placeholder="Practice Sentence 1"></textarea><textarea placeholder="Practice Sentence 2"></textarea>
-                </div>
-                <div class="question-card"><strong>unexpectedly (adv)</strong> — without warning.<br>
-                    <textarea placeholder="Practice Sentence 1"></textarea><textarea placeholder="Practice Sentence 2"></textarea>
-                </div>
-                <div class="question-card"><strong>extremely (adv)</strong> — very (but stronger!).<br>
-                    <textarea placeholder="Practice Sentence 1"></textarea><textarea placeholder="Practice Sentence 2"></textarea>
-                </div>`
+                <div class="vocab-item"><strong>unconventional</strong> — different from normal.<textarea></textarea><textarea></textarea></div>
+                <div class="vocab-item"><strong>persistent</strong> — continuing if difficult.<textarea></textarea><textarea></textarea></div>
+                <div class="vocab-item"><strong>stubborn</strong> — unwilling to change mind.<textarea></textarea><textarea></textarea></div>`
         },
         8: {
-            literacy: `<h2>Literacy Skills 8</h2><p>Pages 103-126</p>
-                <div class="question-card"><p><strong>1. What do we learn about Lulu’s gender? What does the name change mean?</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>
-                <div class="question-card"><p><strong>2. Jacks says "witches are on the outside." Who else doesn't fit in?</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>
-                <div class="question-card"><p><strong>3. What do Snap and Jacks see when they release the possums?</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>`,
+            literacy: `<h2>Literacy Skills 8: pages 103-126</h2>
+                <div class="assignment-card"><p><strong>1. The Name "Lulu":</strong> What does the change mean for her gender identity?</p><textarea></textarea></div>
+                <div class="assignment-card"><p><strong>2. "Witches are on the outside":</strong> Who else doesn't fit into roles?</p><textarea></textarea></div>`,
             vocabulary: `<h2>Vocabulary 8</h2>
-                <div class="question-card"><strong>astonished (adj)</strong> — very shocked/surprised.<br><textarea></textarea><textarea></textarea></div>
-                <div class="question-card"><strong>assertive (adj)</strong> — standing up for yourself.<br><textarea></textarea><textarea></textarea></div>
-                <div class="question-card"><strong>aggressive (adj)</strong> — ready to attack/harm.<br><textarea></textarea><textarea></textarea></div>
-                <div class="question-card"><strong>progressive (adj)</strong> — modern, liking new ideas.<br><textarea></textarea><textarea></textarea></div>
-                <div class="question-card"><strong>immediately (adv)</strong> — right away.<br><textarea></textarea><textarea></textarea></div>`
+                <div class="vocab-item"><strong>astonished</strong> — very shocked.<textarea></textarea><textarea></textarea></div>
+                <div class="vocab-item"><strong>assertive</strong> — standing up for self.<textarea></textarea><textarea></textarea></div>`
         },
         9: {
-            literacy: `<h2>Literacy Skills 9</h2><p>Pages 126-152</p>
-                <div class="question-card"><p><strong>1. What do we learn about "One Eyed Tom"?</strong> (Monster? Friend? Connection to Jacks?)</p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>
-                <div class="question-card"><p><strong>2. How has One Eyed Tom helped Snap's family members?</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>
-                <div class="question-card"><p><strong>3. Describe the breakup between Snap's mom and the ex-boyfriend.</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>`,
+            literacy: `<h2>Literacy Skills 9: pages 126-152</h2>
+                <div class="assignment-card"><p><strong>1. One Eyed Tom:</strong> Is it a monster? Connection to Jacks?</p><textarea></textarea></div>
+                <div class="assignment-card"><p><strong>2. Snap's Mom's Ex-Boyfriend:</strong> Why did he leave? How did he feel?</p><textarea></textarea></div>`,
             vocabulary: `<h2>Vocabulary 9</h2>
-                <div class="question-card"><strong>skeptical (adj)</strong> — having doubts/requiring evidence.<br><textarea></textarea><textarea></textarea></div>
-                <div class="question-card"><strong>precise (adj)</strong> — exact, specific.<br><textarea></textarea><textarea></textarea></div>
-                <div class="question-card"><strong>logical (adj)</strong> — makes sense, organized.<br><textarea></textarea><textarea></textarea></div>
-                <div class="question-card"><strong>directly (adv)</strong> — specific and to the point.<br><textarea></textarea><textarea></textarea></div>
-                <div class="question-card"><strong>protectively (adv)</strong> — acting with care/guarding.<br><textarea></textarea><textarea></textarea></div>`
+                <div class="vocab-item"><strong>skeptical</strong> — having doubts.<textarea></textarea><textarea></textarea></div>
+                <div class="vocab-item"><strong>precise</strong> — exact, specific.<textarea></textarea><textarea></textarea></div>`
         },
         10: {
-            literacy: `<h2>Literacy Skills 10</h2><p>Pages 153-182</p>
-                <div class="question-card"><p><strong>1. What happens on pages 164-167? What tool does Snap use?</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>
-                <div class="question-card"><p><strong>2. What is Jacks' skill on Halloween? Summarize pages 172-173.</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>`,
-            vocabulary: "No vocabulary document provided for Week 10."
+            literacy: `<h2>Literacy Skills 10: pages 153-182</h2>
+                <div class="assignment-card"><p><strong>1. Pages 164-167:</strong> What changes about Snap? What tool does she use?</p><textarea></textarea></div>
+                <div class="assignment-card"><p><strong>2. Halloween:</strong> What skill does Jacks have?</p><textarea></textarea></div>`
         },
         12: {
-            literacy: `<h2>Literacy Skills 12</h2><p>Pages 182-211</p>
-                <div class="question-card"><p><strong>1. Who is Hersch? What do we learn about Snap's mom?</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>
-                <div class="question-card"><p><strong>2. Who is Chuck? Why does he come to Snap's house?</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>
-                <div class="question-card"><p><strong>3. When Snap gets angry (p. 201), what happens? Is she magic now?</strong></p>
-                    <textarea></textarea><div class="image-placeholder">Click to Add Picture</div>
-                </div>`,
-            vocabulary: "No vocabulary document provided for Week 12."
+            literacy: `<h2>Literacy Skills 12: pages 182-211</h2>
+                <div class="assignment-card"><p><strong>1. Hersch:</strong> Who is he? What do we learn about Mom's job?</p><textarea></textarea></div>
+                <div class="assignment-card"><p><strong>2. Snap's Magic:</strong> What happens when she gets angry on p. 201?</p><textarea></textarea></div>`
         }
     };
 
-    function changeWeek(week) {
-        currentWeek = week;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        event.target.classList.add('active');
-        document.getElementById('subTabs').classList.remove('hidden');
+    function setWeek(w) {
+        currentWeek = w;
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(t => t.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        document.getElementById('subTabs').style.display = 'flex';
         render();
     }
 
-    function changeSub(sub) {
-        currentSub = sub;
-        document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
-        event.target.classList.add('active');
+    function setSub(s) {
+        currentSub = s;
+        const tabs = document.querySelectorAll('.sub-tab-btn');
+        tabs.forEach(t => t.classList.remove('active'));
+        event.currentTarget.classList.add('active');
         render();
     }
 
     function render() {
-        const container = document.getElementById('content');
-        if (data[currentWeek] && data[currentWeek][currentSub]) {
-            container.innerHTML = data[currentWeek][currentSub];
+        const area = document.getElementById('content-area');
+        const weekData = contentData[currentWeek];
+        
+        if (weekData && weekData[currentSub]) {
+            area.innerHTML = weekData[currentSub];
         } else if (currentSub === 'intext') {
-            container.innerHTML = `<h2>In-Text Vocabulary</h2><p>Look for words in <strong>bold</strong> on your reading pages this week.</p>`;
+            area.innerHTML = `<h2>In-Text Vocabulary</h2><p>Look at your reading pages for Week ${currentWeek}. Find the <strong>bold</strong> words and discuss them.</p>`;
         } else if (currentSub === 'pages') {
-            container.innerHTML = `<h2>Reading Pages</h2><p>Read the assigned pages for Week ${currentWeek} in your copy of Snapdragon.</p>`;
+            area.innerHTML = `<h2>Reading Pages</h2><p>Please check your course syllabus for the specific page range for Week ${currentWeek}.</p>`;
         } else {
-            container.innerHTML = `<h2>Week ${currentWeek} ${currentSub}</h2><p>No content uploaded for this week yet.</p>`;
+            area.innerHTML = `<h2>Week ${currentWeek}: ${currentSub}</h2><p>Content for this section is coming soon!</p>`;
         }
     }
 
     function showMap() {
-        document.getElementById('subTabs').classList.add('hidden');
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        event.target.classList.add('active');
-        document.getElementById('content').innerHTML = `
-            <h2>Relationship Map</h2>
-            <div style="text-align:center;">
-                <div class="map-node">Snapdragon</div><br>
-                <span>&darr; Witch Training &darr;</span><br>
-                <div class="map-node">Jacks</div><br>
-                <div class="map-node">Lulu (Lou)</div>
-                <div class="map-node">One Eyed Tom</div><br>
-                <div class="map-node">Mom</div>
-                <div class="map-node">Granny</div>
-            </div>`;
+        document.getElementById('subTabs').style.display = 'none';
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        document.getElementById('content-area').innerHTML = `
+            <h2>Snapdragon Relationship Map</h2>
+            <div class="relationship-map">
+                <div class="node">Snapdragon</div>
+                <div class="node">Jacks<br>(Teacher)</div>
+                <div class="node">Lulu<br>(Best Friend)</div>
+                <div class="node">Mom</div>
+                <div class="node">Granny</div>
+                <div class="node">One Eyed Tom</div>
+            </div>
+            <p style="margin-top:30px; text-align:center;"><em>Draw lines between characters to show how they help each other!</em></p>
+        `;
     }
 
-    function toggleDarkMode() {
+    function toggleTheme() {
         const body = document.body;
         body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
     }
 
-    function adjustFont(val) {
-        currentFontSize += val;
-        document.body.style.fontSize = currentFontSize + 'px';
+    function adjustFont(amt) {
+        fontSize += amt;
+        document.body.style.fontSize = fontSize + 'px';
     }
 
     // Init
-    changeWeek(3);
+    setWeek(3);
 </script>
+
 </body>
 </html>
