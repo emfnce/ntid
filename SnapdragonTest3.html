@@ -1,31 +1,322 @@
-<div class="card">
-<h3>Quick Check Quiz</h3>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapdragon Literacy Course</title>
+    <style>
+        :root {
+            --hot-pink: #ff1493;
+            --lime-green: #32cd32;
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --tab-bg: #f0f0f0;
+            --card-bg: #ffffff;
+            --border-color: #ddd;
+            --font-size-base: 18px;
+        }
 
-<form id="quizForm">
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --tab-bg: #333;
+            --card-bg: #1e1e1e;
+            --border-color: #444;
+        }
 
-<p>1. How does Snap feel at the start?</p>
-<label><input type="radio" name="q1" value="a"> Confident</label><br>
-<label><input type="radio" name="q1" value="b"> Unsure</label><br>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-base);
+            margin: 0;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
 
-<p>2. What is a theme of the story?</p>
-<label><input type="radio" name="q2" value="a"> Sports</label><br>
-<label><input type="radio" name="q2" value="b"> Identity</label><br>
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--hot-pink);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
 
-<button type="button" onclick="gradeQuiz()">Submit Quiz</button>
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
 
-</form>
+        button.tool-btn {
+            padding: 10px;
+            cursor: pointer;
+            border: 2px solid var(--lime-green);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-weight: bold;
+            border-radius: 5px;
+        }
 
-<p id="quizResult"></p>
+        /* Main Tabs */
+        .tabs-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .main-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            background-color: var(--lime-green);
+            color: black;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            font-weight: bold;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .main-tab.active {
+            background-color: var(--hot-pink);
+            color: white;
+        }
+
+        /* Sub Tabs */
+        .sub-tabs {
+            display: flex;
+            background: var(--tab-bg);
+            padding: 10px;
+            border-radius: 0 0 8px 8px;
+            gap: 10px;
+        }
+
+        .sub-tab {
+            padding: 8px 15px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: white;
+            color: black;
+            border-radius: 5px;
+        }
+
+        .sub-tab.active {
+            background: var(--lime-green);
+            font-weight: bold;
+        }
+
+        .content-area {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--card-bg);
+        }
+
+        .assignment-section { display: none; }
+        .assignment-section.active { display: block; }
+
+        /* Input Styles */
+        .question-box {
+            margin-bottom: 30px;
+            padding: 15px;
+            border-left: 5px solid var(--hot-pink);
+            background: rgba(255, 20, 147, 0.05);
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 1rem;
+            border: 2px solid var(--lime-green);
+            border-radius: 5px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .image-upload {
+            margin-top: 10px;
+            padding: 10px;
+            border: 2px dashed var(--hot-pink);
+            text-align: center;
+        }
+
+        .vocab-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .vocab-card {
+            padding: 15px;
+            border: 2px solid var(--lime-green);
+            border-radius: 10px;
+        }
+
+        .map-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .character-node {
+            display: inline-block;
+            padding: 20px;
+            margin: 10px;
+            border: 3px solid var(--hot-pink);
+            border-radius: 50%;
+            background: var(--lime-green);
+            color: black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Snapdragon by Kat Leyh</h1>
+    <p>NTID Literacy & Vocabulary Skills Course</p>
+    <small>Learning Objective: Analyze characters, themes, and vocabulary through the graphic novel *Snapdragon*.</small>
+</header>
+
+<div class="controls">
+    <button class="tool-btn" onclick="adjustFont(1)">A+</button>
+    <button class="tool-btn" onclick="adjustFont(-1)">A-</button>
+    <button class="tool-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
 </div>
 
+<div class="tabs-container" role="tablist">
+    <button class="main-tab active" onclick="showWeek(3)">Week 3</button>
+    <button class="main-tab" onclick="showWeek(4)">Week 4</button>
+    <button class="main-tab" onclick="showWeek(5)">Week 5</button>
+    <button class="main-tab" onclick="showWeek(6)">Week 6</button>
+    <button class="main-tab" onclick="showWeek(7)">Week 7</button>
+    <button class="main-tab" onclick="showWeek(8)">Week 8</button>
+    <button class="main-tab" onclick="showWeek(9)">Week 9</button>
+    <button class="main-tab" onclick="showWeek(10)">Week 10</button>
+    <button class="main-tab" onclick="showWeek(11)">Week 11</button>
+    <button class="main-tab" onclick="showWeek(12)">Week 12</button>
+    <button class="main-tab" style="background: #ffeb3b" onclick="showMap()">Relationship Map</button>
+</div>
+
+<div class="sub-tabs" id="subTabsContainer">
+    <button class="sub-tab active" onclick="showSubTab('literacy')">Literacy Skills</button>
+    <button class="sub-tab" onclick="showSubTab('vocabulary')">Vocabulary Assignment</button>
+    <button class="sub-tab" onclick="showSubTab('intext')">In-Text Vocabulary</button>
+    <button class="sub-tab" onclick="showSubTab('pages')">Reading Pages</button>
+</div>
+
+<div class="content-area" id="mainContent">
+    </div>
+
 <script>
-function gradeQuiz(){
-let score = 0;
+    let currentWeek = 3;
+    let currentTheme = 'light';
+    let fontSize = 18;
 
-if(document.querySelector('input[name="q1"]:checked')?.value === "b") score++;
-if(document.querySelector('input[name="q2"]:checked')?.value === "b") score++;
+    // Content Data based on uploaded files
+    const literacyData = {
+        4: `<h2>Literacy Skills 4: Snapdragon pages 1-29</h2>
+            <div class="question-box"><p>1. Who is Snapdragon at the beginning of the story? (Personality, interests, home life, school life)</p><textarea placeholder="Type your 3+ sentences here..."></textarea><div class="image-upload">Upload Picture</div></div>
+            <div class="question-box"><p>2. Who are the two main people Snapdragon meets? Give details about them and Snap's feelings.</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>
+            <div class="question-box"><p>3. How do Snap's feelings about Lou and Jacks change by the end of this section?</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>
+            <div class="question-box"><p>4. Find three frames showing emotions without words. Explain them.</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>`,
+        7: `<h2>Literacy Skills 7: Snapdragon pages 76-103</h2>
+            <div class="question-box"><p>1. What is revealed about Lou's identity in this section?</p><textarea placeholder="Use sentence starters: Snap gives Lou a..."></textarea><div class="image-upload">Upload Picture</div></div>
+            <div class="question-box"><p>2. How does Jacks know Snap's grandmother? What was their conflict?</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>
+            <div class="question-box"><p>3. Did Jacks have a good relationship with their parents? Explain with text clues.</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>`,
+        8: `<h2>Literacy Skills 8: Snapdragon pages 103-126</h2>
+            <div class="question-box"><p>1. What do we learn about Lulu's gender? Why is the name change important?</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>
+            <div class="question-box"><p>2. Explain the "witch" quote on page 122. How do Snap or Lulu experience being on the "outside"?</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>`,
+        9: `<h2>Literacy Skills 9: Snapdragon pages 126-152</h2>
+            <div class="question-box"><p>1. What do we learn about "One Eyed Tom"? Is it a monster or something else?</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>
+            <div class="question-box"><p>2. Why does Snap think One Eyed Tom watches over her family? How has he helped them?</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>`,
+        10: `<h2>Literacy Skills 10: Snapdragon pages 153-182</h2>
+            <div class="question-box"><p>1. What happens on pages 164-167? What changes about Snap and what tool does she use?</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>
+            <div class="question-box"><p>2. Summarize pages 172-173. What is Jacks' skill on Halloween?</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>`,
+        12: `<h2>Literacy Skills 12: Snapdragon pages 182-211</h2>
+            <div class="question-box"><p>1. Who is Hersch? What do we learn about Snap's mom's job and relationship?</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>
+            <div class="question-box"><p>2. Summarize the conflict with Chuck on pages 188-189.</p><textarea></textarea><div class="image-upload">Upload Picture</div></div>`
+    };
 
-document.getElementById("quizResult").innerText =
-"Score: " + score + "/2";
-}
+    const vocabData = {
+        5: { words: ["guarded", "hesitant", "energetic", "deliberately", "abruptly"], defs: ["careful about sharing feelings", "slow to act because nervous/unsure", "with a lot of energy/action", "on purpose, not accidentally", "very quickly/unexpectedly"] },
+        7: { words: ["unconventional", "persistent", "stubborn", "unexpectedly", "extremely"], defs: ["doing things differently than normal", "continuing even if difficult", "unwilling to change mind", "without warning", "very (stronger)"] },
+        8: { words: ["astonished", "assertive", "aggressive", "progressive", "immediately"], defs: ["very shocked or surprised", "standing up for yourself confidently", "ready to attack", "modern, liking new ideas", "right away"] },
+        9: { words: ["skeptical", "precise", "logical", "directly", "protectively"], defs: ["having doubts, requiring evidence", "exact, specific", "makes sense, organized", "to the point", "acting with care/guarding"] }
+    };
+
+    function showWeek(week) {
+        currentWeek = week;
+        document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+        showSubTab('literacy');
+    }
+
+    function showSubTab(tab) {
+        document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+        const activeSub = Array.from(document.querySelectorAll('.sub-tab')).find(t => t.innerText.toLowerCase().includes(tab));
+        if(activeSub) activeSub.classList.add('active');
+
+        const container = document.getElementById('mainContent');
+        
+        if (tab === 'literacy') {
+            container.innerHTML = literacyData[currentWeek] || `<h2>Literacy Skills ${currentWeek}</h2><p>Content for Week ${currentWeek} is coming soon!</p>`;
+        } else if (tab === 'vocabulary') {
+            const data = vocabData[currentWeek];
+            if (!data) {
+                container.innerHTML = `<h2>Vocabulary ${currentWeek}</h2><p>Vocabulary for Week ${currentWeek} is coming soon!</p>`;
+                return;
+            }
+            let html = `<h2>Vocabulary ${currentWeek}</h2><div class="vocab-grid">`;
+            data.words.forEach((word, index) => {
+                html += `<div class="vocab-card">
+                    <strong>${word}</strong>: ${data.defs[index]}
+                    <textarea placeholder="Practice Sentence 1"></textarea>
+                    <textarea placeholder="Practice Sentence 2"></textarea>
+                </div>`;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+        } else if (tab === 'intext') {
+            container.innerHTML = `<h2>In-Text Vocabulary</h2><p>Review the bold words found in your reading pages for Week ${currentWeek}.</p>`;
+        } else if (tab === 'pages') {
+            container.innerHTML = `<h2>Reading Pages</h2><p>Please read the assigned pages for Week ${currentWeek} in your copy of <em>Snapdragon</em>.</p>`;
+        }
+    }
+
+    function showMap() {
+        const container = document.getElementById('mainContent');
+        container.innerHTML = `
+            <h2>Relationship Map</h2>
+            <div class="map-container">
+                <div class="character-node">Snapdragon (Snap)</div> <br>
+                <span>&uarr;&darr; (Witch Training)</span> <br>
+                <div class="character-node">Jacks</div>
+                <div class="character-node">Lulu (Lou)</div>
+                <div class="character-node">Mom</div>
+                <div class="character-node">Granny</div>
+                <p>Use this map to track how Snap connects to her family and new friends!</p>
+            </div>
+        `;
+    }
+
+    function toggleDarkMode() {
+        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+        document.body.setAttribute('data-theme', currentTheme);
+    }
+
+    function adjustFont(change) {
+        fontSize += change;
+        document.body.style.fontSize = fontSize + 'px';
+    }
+
+    // Initialize
+    showWeek(3);
 </script>
+
+</body>
+</html>
